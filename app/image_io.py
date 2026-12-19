@@ -1,4 +1,3 @@
-from io import BytesIO
 from pathlib import Path
 
 from PIL import Image, ImageOps, UnidentifiedImageError
@@ -48,18 +47,4 @@ def validate_image(path):
 
 def load_image(path):
     with Image.open(path) as image:
-        is_jpeg = image.format == "JPEG"
-
-        image = ImageOps.exif_transpose(
-            image
-        ).convert("RGBA")
-
-    if is_jpeg:
-        with BytesIO() as buffer:
-            image.save(buffer, format="PNG")
-            buffer.seek(0)
-
-            with Image.open(buffer) as png:
-                return png.convert("RGBA")
-
-    return image
+        return ImageOps.exif_transpose(image).convert("RGBA")
